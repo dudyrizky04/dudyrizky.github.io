@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRF Store | Temukan Produk Terbaik Anda</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="loading-overlay">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg sticky-top shadow-sm transition-all">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3 text-gradient" href="#">DRF Store</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 fw-medium">
+                    <li class="nav-item"><a class="nav-link active" href="#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products-section">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#categories-section">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#footer">Contact</a></li>
+                </ul>
+
+                <div class="d-flex mx-lg-4 my-2 my-lg-0 flex-grow-1 max-w-search">
+                    <div class="input-group">
+                        <input type="text" id="search-input" class="form-control" placeholder="Cari produk impian Anda...">
+                        <button class="btn btn-primary" type="button" id="search-btn">
+                            <i class="fas fa-magnifying-glass"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3 justify-content-end">
+                    <button class="btn btn-link nav-link px-2" id="dark-mode-toggle" title="Ubah Tema">
+                        <i class="fas fa-moon fs-4 text-secondary" id="dark-mode-icon"></i>
+                    </button>
+                    
+                    <button class="btn btn-link nav-link position-relative px-2" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                        <i class="fas fa-shopping-bag fs-4 text-primary"></i>
+                        <span id="cart-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+                    </button>
+                    
+                    <a href="#" class="nav-link px-2"><i class="fas fa-user-circle fs-4 text-secondary"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header id="hero" class="bg-light-custom py-5">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 text-center text-lg-start animate-fade-in">
+                    <span class="badge bg-primary-soft text-primary fw-semibold px-3 py-2 mb-3">New Arrival 2026</span>
+                    <h1 class="display-4 fw-bold lh-sm mb-3">Temukan Produk Terbaik dengan Harga Terjangkau</h1>
+                    <p class="lead text-muted mb-4">Dapatkan pengalaman belanja online yang aman, cepat, dan terpercaya hanya di DRF Store. Berbagai promo menarik menanti Anda!</p>
+                    <a href="#products-section" class="btn btn-primary btn-lg px-4 py-3 rounded-pill fw-semibold shadow-sm hover-up">Shop Now <i class="fas fa-arrow-right ms-2"></i></a>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600&auto=format&fit=crop" class="img-fluid rounded-4 shadow-lg animate-pulse" alt="Hero Product">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-5 bg-gradient-promo text-white">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <div class="p-3 bg-white-opacity rounded-3 d-flex align-items-center justify-content-center gap-3">
+                        <i class="fas fa-tags fs-2 text-warning"></i>
+                        <div class="text-start">
+                            <h5 class="mb-0 fw-bold">Diskon Hingga 50%</h5>
+                            <small>Untuk produk bertanda khusus</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-white-opacity rounded-3 d-flex align-items-center justify-content-center gap-3">
+                        <i class="fas fa-truck-fast fs-2 text-info"></i>
+                        <div class="text-start">
+                            <h5 class="mb-0 fw-bold">Gratis Ongkir</h5>
+                            <small>Ke seluruh wilayah Indonesia</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-white-opacity rounded-3 d-flex align-items-center justify-content-center gap-3">
+                        <i class="fas fa-bolt fs-2 text-danger animate-bounce"></i>
+                        <div class="text-start">
+                            <h5 class="mb-0 fw-bold">Flash Sale</h5>
+                            <small>Setiap jam 12:00 & 19:00 WIB</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="categories-section" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Kategori Pilihan</h2>
+                <p class="text-muted">Pilih kategori yang sesuai dengan kebutuhan Anda</p>
+            </div>
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3 text-center" id="categories-container">
+                </div>
+        </div>
+    </section>
+
+    <section id="products-section" class="py-5 bg-light-custom">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
+                <div>
+                    <h2 class="fw-bold mb-1">Produk Unggulan</h2>
+                    <p class="text-muted mb-0">Koleksi barang berkualitas premium khusus untuk Anda</p>
+                </div>
+                <div class="d-flex gap-2 flex-wrap w-100 w-md-auto">
+                    <select id="category-filter" class="form-select w-auto">
+                        <option value="all">Semua Kategori</option>
+                    </select>
+                    <select id="price-sort" class="form-select w-auto">
+                        <option value="default">Urutkan</option>
+                        <option value="low-high">Harga: Termurah</option>
+                        <option value="high-low">Harga: Termahal</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4" id="products-container">
+                </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Apa Kata Mereka?</h2>
+                <p class="text-muted">Ulasan jujur dari pelanggan setia DRF Store</p>
+            </div>
+            <div id="testimonialCarousel" class="carousel slide max-w-carousel mx-auto shadow-sm p-4 bg-light-custom rounded-4" data-bs-ride="carousel">
+                <div class="carousel-inner text-center">
+                    <div class="carousel-item active">
+                        <p class="fs-5 italic">"Barang elektroniknya original, pengirimannya super cepat ke Tangerang. Mantap banget DRF Store!"</p>
+                        <div class="text-warning mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h6 class="fw-bold mb-0">Reza Ahmadtullah</h6>
+                        <small class="text-muted">Pembeli Terverifikasi</small>
+                    </div>
+                    <div class="carousel-item">
+                        <p class="fs-5 italic">"Beli pakaian di sini bahannya adem dan ukurannya pas banget. Customer servicenya juga ramah."</p>
+                        <div class="text-warning mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-4"></i></div>
+                        <h6 class="fw-bold mb-0">Ahmad Fauzan</h6>
+                        <small class="text-muted">Pengusaha</small>
+                    </div>
+                    <div class="carousel-item">
+                        <p class="fs-5 italic">"Produk yang saya terima sesuai dengan deskripsi. Kualitasnya sangat baik dan pengirimannya juga cepat. Sangat puas berbelanja di sini!"</p>
+                        <div class="text-warning mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-4"></i></div>
+                        <h6 class="fw-bold mb-0">Rendi Darsa</h6>
+                        <small class="text-muted">Pengusaha Lontong</small>
+                    </div>
+                    <div class="carousel-item">
+                        <p class="fs-5 italic">"Website mudah digunakan, pilihan produknya lengkap, dan proses checkout sangat praktis. Pengalaman belanja yang menyenangkan"</p>
+                        <div class="text-warning mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-5"></i><i class="fas fa-star-5"></i></div>
+                        <h6 class="fw-bold mb-0">Asep Maulana</h6>
+                        <small class="text-muted">PNS</small>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-primary text-white text-center">
+        <div class="container max-w-search">
+            <h3 class="fw-bold mb-2">Langganan Newsletter</h3>
+            <p class="mb-4 text-white-50">Dapatkan update produk terbaru dan info promo eksklusif mingguan langsung di email Anda.</p>
+            <form id="newsletter-form" class="row g-2 justify-content-center">
+                <div class="col-8 col-md-9">
+                    <input type="email" class="form-control form-control-lg border-0" placeholder="Masukkan alamat email Anda" required>
+                </div>
+                <div class="col-4 col-md-3">
+                    <button type="submit" class="btn btn-warning btn-lg w-100 fw-semibold">Subscribe</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold"><i class="fas fa-shopping-cart me-2"></i> Keranjang Belanja</h5>
+            <button type="button" class="btn-close" data-bs-canvas="offcanvas" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column justify-content-between">
+            <div id="cart-items-container" class="overflow-y-auto flex-grow-1 mb-3">
+                </div>
+            <div class="border-top pt-3 bg-body shadow-sm p-2">
+                <div class="d-flex justify-content-between align-items-center mb-2 fw-medium">
+                    <span>Subtotal:</span>
+                    <span id="cart-subtotal">Rp 0</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-3 fw-bold fs-5 text-primary">
+                    <span>Total Belanja:</span>
+                    <span id="cart-total">Rp 0</span>
+                </div>
+                <button class="btn btn-primary w-100 py-2 rounded-pill fw-semibold" id="checkout-btn">Checkout Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="productDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4" id="modal-body-content">
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="footer" class="bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="fw-bold mb-3 text-gradient">DRF Store</h5>
+                    <p class="text-muted-custom">DRF Store berkomitmen menyediakan berbagai macam produk retail pilihan terbaik dengan jaminan mutu tinggi, pelayanan responsif, dan proses transaksi yang transparan.</p>
+                    <div class="d-flex gap-3 mt-3 fs-5">
+                        <a href="#" class="text-white-50 hover-primary"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white-50 hover-primary"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white-50 hover-primary"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white-50 hover-primary"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">Link Cepat</h6>
+                    <ul class="list-unstyled text-muted-custom lh-lg">
+                        <li><a href="#hero" class="text-white-50 text-decoration-none hover-white">Home</a></li>
+                        <li><a href="#products-section" class="text-white-50 text-decoration-none hover-white">Products</a></li>
+                        <li><a href="#categories-section" class="text-white-50 text-decoration-none hover-white">Categories</a></li>
+                        <li><a href="#testimonials" class="text-white-50 text-decoration-none hover-white">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">Kontak Layanan</h6>
+                    <ul class="list-unstyled text-white-50 lh-lg">
+                        <a href="https://wa.me/6287748201851"target="_blank" class="button"><i class="fa-brands fa-whatsapp"></i>+62 877-4820-1851</a>
+                        <li></li><a href="https://mailto:dudyrizky123@gmail.com"target="_blank" class="button"><i class="fa-solid fa-envelope-circle-check"></i></i>DRFSTORE@GMAIL.COM</a>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">Metode Pembayaran</h6>
+                    <div class="d-flex flex-wrap gap-2 fs-3 text-white-50">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fas fa-money-bill-transfer"></i>
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="text-center text-muted-custom fs-7">
+                &copy; 2026 DRF Store. All rights reserved. Created with Passion.
+            </div>
+        </div>
+    </footer>
+
+    <button type="button" class="btn btn-primary rounded-circle shadow" id="backToTopBtn">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+/* ==========================================
+   CSS VARIABLES & CORE STYLES (Light/Dark)
+   ========================================== */
+:root {
+    --primary-color: #0d6efd;
+    --primary-soft: rgba(13, 110, 253, 0.1);
+    --bg-navbar: #ffffff;
+    --bg-body: #ffffff;
+    --bg-card: #ffffff;
+    --bg-light-custom: #f8f9fa;
+    --text-main: #212529;
+    --text-muted: #6c757d;
+    --border-color: #dee2e6;
+}
+
+[data-theme="dark"] {
+    --primary-color: #378bfb;
+    --primary-soft: rgba(55, 139, 251, 0.2);
+    --bg-navbar: #1a1d20;
+    --bg-body: #121416;
+    --bg-card: #212529;
+    --bg-light-custom: #1a1d20;
+    --text-main: #f8f9fa;
+    --text-muted: #adb5bd;
+    --border-color: #373b3e;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-family: system-ui, -apple-system, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Utilities override */
+.bg-light-custom { background-color: var(--bg-light-custom) !important; }
+.text-muted { color: var(--text-muted) !important; }
+.navbar, .card, .modal-content, .offcanvas { 
+    background-color: var(--bg-card) !important; 
+    color: var(--text-main);
+}
+.border, .border-bottom, .border-top {
+    border-color: var(--border-color) !important;
+}
+
+/* ==========================================
+   ANIMATION & SPECIAL STYLES
+   ========================================== */
+#loading-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: var(--bg-body);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.text-gradient {
+    background: linear-gradient(45deg, var(--primary-color), #00f2fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.bg-primary-soft { background-color: var(--primary-soft); }
+
+.bg-gradient-promo {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #00c6ff 100%);
+}
+
+.bg-white-opacity {
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+}
+
+.max-w-search { max-width: 500px; }
+.max-w-carousel { max-width: 650px; }
+
+/* Product Card Effects */
+.product-card {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15) !important;
+}
+
+.product-img-wrapper {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1/1;
+    background-color: #f8f9fa;
+}
+
+.product-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-img-wrapper img {
+    transform: scale(1.08);
+}
+
+/* Category Circle Card */
+.category-card {
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    transition: all 0.3s ease;
+}
+.category-card:hover {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    transform: scale(1.05);
+}
+.category-card:hover i {
+    color: white !important;
+}
+
+/* Footer Utility */
+.text-muted-custom { color: #a6afb8; }
+.hover-primary:hover { color: var(--primary-color) !important; }
+.hover-white:hover { color: #ffffff !important; }
+
+/* Floating Back to Top Button */
+#backToTopBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 99;
+    width: 45px;
+    height: 45px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: opacity 0.3s, transform 0.3s;
+}
+#backToTopBtn:hover {
+    transform: scale(1.1);
+}
+
+/* Structural Transitions */
+.transition-all {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Custom CSS Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeIn 0.8s ease-out forwards; }
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+.animate-pulse { animation: pulse 4s infinite ease-in-out; }
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+.animate-bounce { animation: bounce 2s infinite; }
